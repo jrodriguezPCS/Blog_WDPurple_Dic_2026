@@ -33,7 +33,11 @@ html{scroll-padding-top:90px;scroll-behavior:smooth}
 /* nav */
 nav{position:sticky;top:12px;z-index:9;margin:12px auto 0;max-width:1180px;padding:0 max(4vw,16px)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 18px;flex-wrap:wrap}
-.logo{background:#fff;border-radius:10px;padding:4px 8px;display:flex}
+.logo{display:flex;align-items:center}
+.pcs-d{display:none!important}
+.home{text-decoration:none;border-radius:10px;padding:4px;margin:-4px;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s}.home:hover{transform:scale(1.04)}.home:active{transform:scale(.97)}
+:root[data-theme=dark] .pcs-l{display:none!important}:root[data-theme=dark] .pcs-d{display:block!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pcs-l{display:none!important}:root:not([data-theme=light]) .pcs-d{display:block!important}}
 .logo img{height:26px;display:block}
 .links{display:flex;gap:26px;font-size:13px;font-weight:600;letter-spacing:.02em}
 .links a{text-decoration:none;opacity:.8}.links a:hover{opacity:1;color:var(--vio2)}
@@ -82,7 +86,7 @@ nav{position:sticky;top:12px;z-index:9;margin:12px auto 0;max-width:1180px;paddi
 .mrail{display:flex;gap:56px;width:max-content;animation:slide 30s linear infinite;align-items:center}
 .mk{display:flex;align-items:center;gap:8px;font:800 22px Archivo,sans-serif;letter-spacing:-.03em;white-space:nowrap;opacity:.85}
 .mk svg{height:24px;width:auto}.mk svg.w{height:20px;color:var(--ink)}
-.mk img{height:30px;background:#fff;border-radius:8px;padding:3px 6px}
+.mk img{height:30px}
 hr{border:0;border-top:1px solid var(--line);margin:0}
 
 /* declaración + cifras */
@@ -333,12 +337,12 @@ tbody tr:hover td:last-child{color:var(--vio2)}
 </defs></svg>
 
 <nav id="nav"><div class="bar"><i class="prog" id="prog"></i>
-<span class="logo"><img src="pcs.png" alt="PCS For All, mayorista TI en partes y accesorios"></span>
+<a class="logo home" href="#inicio" id="homeLink" aria-label="PCS For All: volver a la portada"><img class="pcs-l" src="pcs.png" alt=""><img class="pcs-d" src="pcs-dark.png" alt=""></a>
 <div class="links"><a href="#articulo">ARTÍCULO</a><a href="#dia">UN DÍA</a><a href="#ventajas">VENTAJAS</a><a href="#calculadora">CALCULADORA</a><a href="#comparativa">COMPARATIVA</a></div>
 <a class="btn" href="#calculadora">Calcular mi disco</a>
 </div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero" id="inicio"><div class="wrap">
 <div class="hg">
 <div class="intro rv">
 <div class="kick"><span class="dot"></span> REC · Almacenamiento para CCTV</div>
@@ -473,7 +477,7 @@ tbody tr:hover td:last-child{color:var(--vio2)}
 </div></section>
 
 <footer><div class="wrap">
-<div class="lg"><span class="logo"><img src="pcs.png" alt="PCS For All" style="height:28px"></span><svg viewBox="0 0 1000 265.06" style="height:20px;color:var(--ink)" role="img" aria-label="Western Digital"><use href="#wd"/></svg></div>
+<div class="lg"><span class="logo"><img class="pcs-l" src="pcs.png" alt="PCS For All" style="height:28px"><img class="pcs-d" src="pcs-dark.png" alt="PCS For All" style="height:28px"></span><svg viewBox="0 0 1000 265.06" style="height:20px;color:var(--ink)" role="img" aria-label="Western Digital"><use href="#wd"/></svg></div>
 <small>WD, WD Purple, WD Purple Pro y AllFrame son marcas de Western Digital o sus filiales. Especificaciones según la información pública de Western Digital; pueden variar por modelo y capacidad. Fuente: <a href="https://www.westerndigital.com/solutions/surveillance">westerndigital.com</a>.</small>
 </div></footer>
 
@@ -484,7 +488,7 @@ const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 /* franja de marcas */
 const wd='<svg class="w" viewBox="0 0 1000 265.06" role="img" aria-label="Western Digital"><use href="#wd"/></svg>';
-const items=[`<span class="mk"><img src="pcs.png" alt="PCS For All"></span>`,`<span class="mk">${wd}</span>`,'<span class="mk">AllFrame™</span>','<span class="mk">DVR · NVR</span>','<span class="mk">24/7</span>','<span class="mk">CCTV</span>'].join('');
+const items=[`<span class="mk"><img class="pcs-l" src="pcs.png" alt="PCS For All"><img class="pcs-d" src="pcs-dark.png" alt="PCS For All"></span>`,`<span class="mk">${wd}</span>`,'<span class="mk">AllFrame™</span>','<span class="mk">DVR · NVR</span>','<span class="mk">24/7</span>','<span class="mk">CCTV</span>'].join('');
 $('#mrail').innerHTML=items+items+items+items;
 
 /* cifras */
@@ -726,6 +730,7 @@ vid.addEventListener('play',vsync);vid.addEventListener('pause',vsync);vsync();
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!userPaused)vid.play().catch(()=>{});else vid.pause()}),{threshold:.25}).observe(vid);
 vp.addEventListener('click',()=>{if(vid.paused){userPaused=false;vid.play().catch(()=>{})}else{userPaused=true;vid.pause()}});
 const tickClk=()=>{const d=new Date();clk.textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':')};tickClk();setInterval(tickClk,1000);
+$('#homeLink').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'});history.replaceState(null,'',location.pathname+location.search)});
 }</script>
 </body>
 </html>
